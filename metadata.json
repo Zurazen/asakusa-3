@@ -1,0 +1,6 @@
+{
+  "name": "Asakusa Media",
+  "description": "Company Profile dan Media Kit Asakusa Media 2025 untuk budaya populer Jepang, anime, manga, dan gaming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
