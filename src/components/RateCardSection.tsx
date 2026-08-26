@@ -10,103 +10,94 @@ export const RateCardSection: React.FC<RateCardSectionProps> = ({ onSelectPackag
   const [activeTab, setActiveTab] = useState<'PACKAGES' | 'INSTAGRAM' | 'STORY'>('PACKAGES');
 
   return (
-    <section id="rate-card" className="bg-[#FAF9F6] py-16 px-6 lg:px-12 border-b border-neutral-200">
+    <section id="rate-card" className="bg-[#08090a] py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#2d3139]">
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Header & Tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="bg-red-500/10 text-red-400 text-[10px] font-bold px-3 py-0.5 rounded-full border border-red-500/20 uppercase tracking-wider">
+                TRANSPARENT PRICING
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Our <span className="text-[#D0101B]">Rate Card</span>
             </h2>
-            <div className="w-8 h-1 bg-[#D0101B] mt-2 rounded-full" />
           </div>
 
-          {/* Navigation Tabs */}
-          <div className="flex items-center gap-6 border-b border-neutral-300 pb-1">
+          {/* Bento Navigation Pills */}
+          <div className="bg-[#121418] border border-[#2d3139] rounded-full p-1.5 flex items-center gap-1 self-start sm:self-auto shadow-inner">
             <button
               id="tab-packages"
               onClick={() => setActiveTab('PACKAGES')}
-              className={`text-xs font-bold uppercase tracking-wider pb-2 relative transition-colors ${
+              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeTab === 'PACKAGES'
-                  ? 'text-[#D0101B] font-extrabold'
-                  : 'text-neutral-500 hover:text-neutral-900'
+                  ? 'bg-[#D0101B] text-white shadow-md'
+                  : 'text-gray-400 hover:text-white'
               }`}
             >
               PACKAGES
-              {activeTab === 'PACKAGES' && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#D0101B]" />
-              )}
             </button>
 
             <button
               id="tab-instagram"
               onClick={() => setActiveTab('INSTAGRAM')}
-              className={`text-xs font-bold uppercase tracking-wider pb-2 relative transition-colors ${
+              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeTab === 'INSTAGRAM'
-                  ? 'text-[#D0101B] font-extrabold'
-                  : 'text-neutral-500 hover:text-neutral-900'
+                  ? 'bg-[#D0101B] text-white shadow-md'
+                  : 'text-gray-400 hover:text-white'
               }`}
             >
               INSTAGRAM
-              {activeTab === 'INSTAGRAM' && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#D0101B]" />
-              )}
             </button>
 
             <button
               id="tab-story"
               onClick={() => setActiveTab('STORY')}
-              className={`text-xs font-bold uppercase tracking-wider pb-2 relative transition-colors ${
+              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeTab === 'STORY'
-                  ? 'text-[#D0101B] font-extrabold'
-                  : 'text-neutral-500 hover:text-neutral-900'
+                  ? 'bg-[#D0101B] text-white shadow-md'
+                  : 'text-gray-400 hover:text-white'
               }`}
             >
               STORY
-              {activeTab === 'STORY' && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#D0101B]" />
-              )}
             </button>
           </div>
         </div>
 
-        {/* Tab 1: Bundled PACKAGES (Mockup Exact Match) */}
+        {/* Tab 1: Bundled PACKAGES */}
         {activeTab === 'PACKAGES' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Pricing Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {/* Pricing Cards Grid */}
             <div className="lg:col-span-9">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-full">
                 {RATE_PACKAGES.map((pkg) => {
                   const isSilver = pkg.isPopular;
                   return (
                     <div
                       key={pkg.id}
                       id={`package-${pkg.id}`}
-                      className={`relative rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between ${
+                      className={`relative rounded-3xl p-6 transition-all duration-300 flex flex-col justify-between border ${
                         isSilver
-                          ? 'bg-[#B9131C] text-white shadow-xl shadow-red-950/20 md:-translate-y-2 ring-2 ring-red-700'
-                          : 'bg-white text-neutral-900 border border-neutral-200/90 shadow-sm hover:shadow-md hover:border-neutral-300'
+                          ? 'bg-gradient-to-b from-[#8B0000] to-[#450005] text-white border-red-500/60 shadow-xl shadow-red-950/40 md:-translate-y-1'
+                          : 'bg-[#121418] text-white border-[#2d3139] hover:border-[#D0101B]/50 hover:bg-[#1c1f26]'
                       }`}
                     >
                       {isSilver && (
-                        <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-neutral-900 text-white text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow">
-                          MOST POPULAR
+                        <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-[#D0101B] text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg border border-red-200">
+                          RECOMMENDED
                         </div>
                       )}
 
                       <div className="space-y-4">
                         {/* Package Name & Price */}
-                        <div className="text-center pb-4 border-b border-current/10">
-                          <h3
-                            className={`font-black text-sm uppercase tracking-wider ${
-                              isSilver ? 'text-white' : 'text-neutral-900'
-                            }`}
-                          >
+                        <div className="text-center pb-4 border-b border-white/10">
+                          <h3 className="font-extrabold text-sm uppercase tracking-wider text-white">
                             {pkg.name}
                           </h3>
                           <div className="mt-2 flex items-baseline justify-center gap-1">
-                            <span className="text-xs font-semibold opacity-80">Rp</span>
-                            <span className="text-2xl lg:text-3xl font-black tracking-tight">
+                            <span className="text-xs font-semibold text-gray-400">Rp</span>
+                            <span className="text-2xl lg:text-3xl font-black tracking-tight text-white">
                               {pkg.price.replace('Rp ', '')}
                             </span>
                           </div>
@@ -115,13 +106,13 @@ export const RateCardSection: React.FC<RateCardSectionProps> = ({ onSelectPackag
                         {/* Features List */}
                         <ul className="space-y-2.5 text-xs py-2">
                           {pkg.features.map((feature, fIdx) => (
-                            <li key={fIdx} className="flex items-start gap-2">
+                            <li key={fIdx} className="flex items-start gap-2.5">
                               <span
                                 className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${
                                   isSilver ? 'bg-white' : 'bg-[#D0101B]'
                                 }`}
                               />
-                              <span className={isSilver ? 'text-red-50 font-medium' : 'text-neutral-700'}>
+                              <span className={isSilver ? 'text-red-100 font-medium' : 'text-gray-300'}>
                                 {feature}
                               </span>
                             </li>
@@ -134,10 +125,10 @@ export const RateCardSection: React.FC<RateCardSectionProps> = ({ onSelectPackag
                         <button
                           id={`btn-select-${pkg.id}`}
                           onClick={() => onSelectPackage(pkg.name)}
-                          className={`w-full py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                          className={`w-full py-3 rounded-full text-xs font-extrabold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                             isSilver
-                              ? 'bg-white text-[#B9131C] hover:bg-neutral-100 shadow-md'
-                              : 'bg-white border border-neutral-300 text-neutral-800 hover:bg-neutral-50 hover:border-neutral-400'
+                              ? 'bg-white text-[#D0101B] hover:bg-gray-100 shadow-md'
+                              : 'bg-transparent border border-[#2d3139] text-gray-200 hover:border-[#D0101B] hover:text-white hover:bg-white/5'
                           }`}
                         >
                           PILIH PAKET
@@ -149,43 +140,61 @@ export const RateCardSection: React.FC<RateCardSectionProps> = ({ onSelectPackag
               </div>
             </div>
 
-            {/* Right Side Japanese Art Illustration */}
-            <div className="lg:col-span-3 hidden lg:flex flex-col items-center justify-center">
-              <div className="relative w-48 h-64 rounded-2xl overflow-hidden shadow-lg border border-neutral-200 bg-white">
+            {/* Right Side Japanese Art Bento Card */}
+            <div className="lg:col-span-3 hidden lg:flex flex-col items-center justify-between bg-[#121418] border border-[#2d3139] rounded-3xl p-6 text-center relative overflow-hidden">
+              <div className="space-y-2 relative z-10">
+                <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                  SPECIAL CUSTOM
+                </span>
+                <h4 className="text-white font-bold text-sm">Need a Custom Campaign?</h4>
+                <p className="text-xs text-gray-400">
+                  Konsultasikan kebutuhan aktivasi brand khusus anda bersama tim kami.
+                </p>
+              </div>
+
+              <div className="relative w-36 h-48 rounded-2xl overflow-hidden shadow-lg border border-[#2d3139] bg-[#08090a] my-4 group">
                 <img
                   src={ASSETS.heroArt}
                   alt="Asakusa Aesthetic"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 text-white text-center">
-                  <span className="text-[10px] font-bold tracking-widest uppercase bg-black/60 px-2 py-0.5 rounded">
-                    Media Kit 2025
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute bottom-2 left-2 right-2 text-white text-center">
+                  <span className="text-[9px] font-bold tracking-widest uppercase bg-[#D0101B]/80 px-2 py-0.5 rounded-full">
+                    2025 RATES
                   </span>
                 </div>
               </div>
+
+              <a
+                href="#contact"
+                className="w-full py-2.5 rounded-full bg-[#1c1f26] border border-[#2d3139] text-xs font-bold text-gray-300 hover:text-white hover:border-[#D0101B] transition-all text-center block"
+              >
+                Hubungi Kami
+              </a>
             </div>
           </div>
         )}
 
         {/* Tab 2: INSTAGRAM Single Rates */}
         {activeTab === 'INSTAGRAM' && (
-          <div className="bg-white rounded-2xl border border-neutral-200 p-6 shadow-sm">
-            <h3 className="font-extrabold text-lg text-neutral-900 mb-4">
-              Instagram Ala Carte Rate Card
+          <div className="bg-[#121418] rounded-3xl border border-[#2d3139] p-6 sm:p-8 shadow-sm">
+            <h3 className="font-extrabold text-lg text-white mb-4 flex items-center justify-between">
+              <span>Instagram Ala Carte Rate Card</span>
+              <span className="text-xs font-mono text-gray-500">FEED / REELS / CAROUSEL</span>
             </h3>
-            <div className="divide-y divide-neutral-100">
+            <div className="divide-y divide-[#2d3139]">
               {INSTAGRAM_RATES.map((item, idx) => (
                 <div key={idx} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="font-bold text-sm text-neutral-900">{item.service}</div>
-                    <div className="text-xs text-neutral-500">{item.notes}</div>
+                    <div className="font-bold text-sm text-white">{item.service}</div>
+                    <div className="text-xs text-gray-400 mt-0.5">{item.notes}</div>
                   </div>
                   <div className="flex items-center gap-4">
-                    <span className="font-black text-sm text-[#D0101B]">{item.price}</span>
+                    <span className="font-black text-sm text-red-400 font-mono">{item.price}</span>
                     <button
                       onClick={() => onSelectPackage(`Instagram: ${item.service}`)}
-                      className="px-4 py-1.5 text-xs font-bold border border-neutral-300 rounded hover:border-[#D0101B] hover:text-[#D0101B] transition-colors"
+                      className="px-5 py-2 text-xs font-bold rounded-full border border-[#2d3139] text-gray-300 hover:border-[#D0101B] hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
                     >
                       Pilih
                     </button>
@@ -198,22 +207,23 @@ export const RateCardSection: React.FC<RateCardSectionProps> = ({ onSelectPackag
 
         {/* Tab 3: STORY Single Rates */}
         {activeTab === 'STORY' && (
-          <div className="bg-white rounded-2xl border border-neutral-200 p-6 shadow-sm">
-            <h3 className="font-extrabold text-lg text-neutral-900 mb-4">
-              Instagram Stories Rate Card
+          <div className="bg-[#121418] rounded-3xl border border-[#2d3139] p-6 sm:p-8 shadow-sm">
+            <h3 className="font-extrabold text-lg text-white mb-4 flex items-center justify-between">
+              <span>Instagram Stories Rate Card</span>
+              <span className="text-xs font-mono text-gray-500">24H EXPOSURE</span>
             </h3>
-            <div className="divide-y divide-neutral-100">
+            <div className="divide-y divide-[#2d3139]">
               {STORY_RATES.map((item, idx) => (
                 <div key={idx} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="font-bold text-sm text-neutral-900">{item.service}</div>
-                    <div className="text-xs text-neutral-500">{item.notes}</div>
+                    <div className="font-bold text-sm text-white">{item.service}</div>
+                    <div className="text-xs text-gray-400 mt-0.5">{item.notes}</div>
                   </div>
                   <div className="flex items-center gap-4">
-                    <span className="font-black text-sm text-[#D0101B]">{item.price}</span>
+                    <span className="font-black text-sm text-red-400 font-mono">{item.price}</span>
                     <button
                       onClick={() => onSelectPackage(`Story: ${item.service}`)}
-                      className="px-4 py-1.5 text-xs font-bold border border-neutral-300 rounded hover:border-[#D0101B] hover:text-[#D0101B] transition-colors"
+                      className="px-5 py-2 text-xs font-bold rounded-full border border-[#2d3139] text-gray-300 hover:border-[#D0101B] hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
                     >
                       Pilih
                     </button>
